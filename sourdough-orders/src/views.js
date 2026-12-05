@@ -13,7 +13,7 @@ export function page(title, body, script = '') {
 <link rel="stylesheet" href="/styles.css">${script ? '<script src="' + script + '" defer></script>' : ''}</head><body>${body}</body></html>`;
 }
 
-const brand = `<a class="brand" href="/order"><img src="/khh-barn.svg" width="42" height="42" alt=""><span>Kanarra Heights<small>Homestead</small></span></a>`;
+const brand = `<a class="brand" href="/order"><img src="/khh-logo.svg" width="300" height="120" alt="Kanarra Heights Homestead"></a>`;
 
 function breadCard(item, market) {
   const available = market.open && item.remaining > 0;
@@ -36,10 +36,10 @@ export function storefront({ markets, market, menu }) {
     <a class="cart-link" href="#basket">Basket <span id="basket-count">0</span></a></div></header>
   <main>
     <section class="shell hero">
-      <div class="hero-copy"><p class="eyebrow">Cedar City, Utah</p><h1>Handcrafted<br>market sourdough.</h1>
-      <p>Preorder your loaves from Kanarra Heights Homestead and pick them up at the market.</p>
-      <a class="button" href="#menu">See the market menu <span aria-hidden="true">↓</span></a></div>
-      <img class="hero-image" width="1100" height="780" src="/images/bakery.jpg" alt="Rustic loaves of freshly baked bread">
+      <p class="eyebrow">Kanarraville, Utah</p>
+      <h1>Handcrafted sourdough</h1>
+      <p class="hero-description">Preorder your loaves from Kanarra Heights Homestead for market pickup in Cedar City.</p>
+      <a class="button" href="#menu">See the market menu <span aria-hidden="true">↓</span></a>
     </section>
     <div class="shell market">
       <div><p class="eyebrow">Market pickup</p><strong>${market ? esc(day(market.date)) : 'Next date to be announced'}</strong></div>
@@ -73,7 +73,7 @@ export function storefront({ markets, market, menu }) {
       </aside>
     </div>
   </main>
-  <footer class="shell footer">${brand}<p>Market pickup in Cedar City, Utah</p></footer>`, '/store.js');
+  <footer class="shell footer">${brand}<p>Based in Kanarraville, Utah · Market pickup in Cedar City</p></footer>`, '/store.js');
 }
 
 const hidden = (name, value) => `<input type="hidden" name="${esc(name)}" value="${esc(value)}">`;

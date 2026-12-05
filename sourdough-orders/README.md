@@ -39,4 +39,4 @@ CHROMIUM_PATH=/usr/bin/chromium npm run test:browser
 
 `npm test` first builds the deployable Worker with Wrangler's dry-run mode, then runs D1 and Worker integration tests, including mock Access signatures and Resend responses. Browser tests exercise the public and staff workflows at 320, 375, 390, 768 and 1440 pixels. Set `SCREENSHOT_DIR` to an existing directory to capture the storefront at mobile size.
 
-The local photo assets are illustrative [Unsplash bread photographs](https://unsplash.com/license) served with the Worker. Fraunces and DM Sans are local files distributed under their included SIL Open Font Licenses. Use bakery photos on production flavor cards when available.
+The storefront uses the bakery logo from the original site. Flavor cards show photos once staff add a real bakery photo in the flavor library. Fraunces and DM Sans are local files distributed under their included SIL Open Font Licenses.

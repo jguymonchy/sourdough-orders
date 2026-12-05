@@ -51,7 +51,13 @@ try {
 
   for (const width of [320, 375, 390, 768, 1440]) {
     await assertLayout('/order', width);
-    assert.ok(await page.locator('.hero-image').evaluate(img => img.complete && img.naturalWidth > 0));
+    const logo = page.locator('.site-header').getByRole('img', { name: 'Kanarra Heights Homestead' });
+    assert.equal(await logo.getAttribute('src'), '/khh-logo.svg');
+    assert.ok(await logo.evaluate(img => img.complete && img.naturalWidth > 0));
+    assert.equal(await page.locator('main img').count(), 0);
+    assert.equal(await page.locator('.hero .eyebrow').textContent(), 'Kanarraville, Utah');
+    assert.match(await page.locator('.hero-description').textContent(), /market pickup in Cedar City/);
+    assert.equal(await page.locator('.hero h1').evaluate(heading => getComputedStyle(heading).color), 'rgb(47, 34, 31)');
     assert.equal(await page.locator('.bread').count(), 19);
     assert.equal(await page.getByText('Sold out', { exact: true }).count(), 1);
     const dip = page.locator('.bread').filter({ hasText: 'Chili Oil (This is a dip)' });
