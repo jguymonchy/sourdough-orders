@@ -52,8 +52,11 @@ try {
   for (const width of [320, 375, 390, 768, 1440]) {
     await assertLayout('/order', width);
     assert.ok(await page.locator('.hero-image').evaluate(img => img.complete && img.naturalWidth > 0));
+    assert.equal(await page.locator('.bread').count(), 19);
     assert.equal(await page.getByText('Sold out', { exact: true }).count(), 1);
-    assert.ok(await page.getByRole('button', { name: 'Add one Country Sourdough' }).evaluate(
+    const dip = page.locator('.bread').filter({ hasText: 'Chili Oil (This is a dip)' });
+    assert.equal(await dip.locator('strong').textContent(), '$7.00');
+    assert.ok(await page.getByRole('button', { name: 'Add one Plain' }).evaluate(
       button => button.getBoundingClientRect().height >= 44
     ));
     await assertLayout('/admin', width);
@@ -64,14 +67,14 @@ try {
 
   await assertLayout('/order', 390);
   if (process.env.SCREENSHOT_DIR) await page.screenshot({ path: join(process.env.SCREENSHOT_DIR, 'storefront-mobile.png'), fullPage: true });
-  await page.getByRole('button', { name: 'Add one Country Sourdough' }).click();
-  await page.getByRole('button', { name: 'Add one Roasted Garlic & Rosemary' }).click();
-  await page.getByRole('button', { name: 'Add one Country Sourdough' }).click();
-  assert.equal(await page.locator('#order-total').textContent(), '$34.00');
-  await page.getByRole('button', { name: 'Remove one Country Sourdough' }).click();
-  assert.equal(await page.locator('#order-total').textContent(), '$24.00');
+  await page.getByRole('button', { name: 'Add one Plain' }).click();
+  await page.getByRole('button', { name: 'Add one Garlic Herb' }).click();
+  await page.getByRole('button', { name: 'Add one Plain' }).click();
+  assert.equal(await page.locator('#order-total').textContent(), '$33.00');
+  await page.getByRole('button', { name: 'Remove one Plain' }).click();
+  assert.equal(await page.locator('#order-total').textContent(), '$23.00');
   await page.reload();
-  assert.equal(await page.locator('#order-total').textContent(), '$24.00');
+  assert.equal(await page.locator('#order-total').textContent(), '$23.00');
   await page.getByLabel('Name', { exact: true }).fill('Mock mobile shopper');
   await page.getByLabel('Email', { exact: true }).fill('mobile@example.test');
 

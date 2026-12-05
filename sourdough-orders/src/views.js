@@ -18,10 +18,10 @@ const brand = `<a class="brand" href="/order"><img src="/khh-barn.svg" width="42
 function breadCard(item, market) {
   const available = market.open && item.remaining > 0;
   return `<article class="bread">
-    <img class="bread-photo" src="${esc(item.photo || '/images/country-loaf.jpg')}" alt="" width="600" height="400" loading="lazy">
+    ${item.photo ? `<img class="bread-photo" src="${esc(item.photo)}" alt="" width="600" height="400" loading="lazy">` : ''}
     <div class="bread-content">
       <div class="spread"><h3>${esc(item.name)}</h3><strong>${money(item.price)}</strong></div>
-      <p>${esc(item.description)}</p>
+      ${item.description ? `<p>${esc(item.description)}</p>` : ''}
       ${available ? `<div class="stepper" data-flavor="${item.id}" data-name="${esc(item.name)}" data-price="${item.price}" data-max="${Math.min(item.remaining, 99)}">
         <button type="button" data-change="-1" aria-label="Remove one ${esc(item.name)}" disabled>−</button>
         <output aria-label="${esc(item.name)} quantity">0</output>

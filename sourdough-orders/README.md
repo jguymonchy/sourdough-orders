@@ -18,6 +18,8 @@ Version 2 uses one Cloudflare Worker for the public storefront and the private b
 
 ## Local demo
 
+The demo uses the published V1 names and prices. Market dates, pickup details, inventory and orders in the demo are mock data. Use a fresh local D1 state directory when switching from the earlier placeholder menu.
+
 From this directory, use Node.js 22 or newer and Python 3. Install Chromium for browser tests.
 
 ```sh
